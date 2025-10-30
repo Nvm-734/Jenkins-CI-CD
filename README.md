@@ -29,6 +29,33 @@ This is the "CD" part of the pipeline. Once the code passes all the automated te
 * **Continuous Deployment:** This is a step further. The pipeline **automatically** deploys the artifact all the way to the production environment, making the new code immediately available to users, assuming all tests passed. This requires a high degree of confidence in the automated testing suite. 
 
 ***
-
 ### 5. Monitoring and Feedback
-After deployment, the process doesn't stop. Monitoring tools track the application's performance and behavior in the live environment. If any issues or errors are detected, the system provides feedback to the development team, which can then trigger a new CI/CD cycle to fix the problem. This creates a **continuous feedback loop** that helps teams quickly respond to issues and improve the software.        
+After deployment, the process doesn't stop. Monitoring tools track the application's performance and behavior in the live environment. If any issues or errors are detected, the system provides feedback to the development team, which can then trigger a new CI/CD cycle to fix the problem. This creates a **continuous feedback loop** that helps teams quickly respond to issues and improve the software. 
+
+===================================================================================================
+
+What is the Master-Slave Architecture in Jenkins?
+
+The master-slave architecture is a distributed system setup in Jenkins where a master node delegates work to one or more slave nodes. The master node is the central controller, while the slave nodes are worker machines that perform the actual tasks. This design allows Jenkins to handle large and complex build processes by distributing the load across multiple machines.
+
+Components of the Architecture
+Master Node:
+
+Responsible for scheduling jobs.
+
+Maintains the build configurations, plugins, and user interfaces.
+
+Delegates tasks to slave nodes when necessary.
+
+Slave Node:
+
+A worker machine that performs tasks assigned by the master.
+
+Runs build jobs in its environment (e.g., Linux, Windows, macOS).
+
+Communicates with the master to send job statuses and logs.
+
+How Does It Work?
+When a build is triggered on the Jenkins master, it evaluates where the job can best be executed based on resource availability, node labels, or specific job configurations. If the job requires a specific environment, it will delegate the task to a slave node configured for that purpose.
+
+
